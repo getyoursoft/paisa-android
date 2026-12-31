@@ -1,0 +1,12 @@
+.gradle/
+build/
+backend/build/
+app/
+docs/
+firebase/
+.github/
+local.properties
+*.jks
+*.keystore
+*.apk
+.env

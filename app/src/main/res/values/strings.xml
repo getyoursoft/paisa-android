@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PAISA</string>
+    <string name="app_tagline">Your Money. Your Control.</string>
+    <string name="ansh_brand">ANSH — Powered by Groq</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_reports">Reports</string>
+    <string name="nav_budgets">Budgets</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="total_balance">Total Balance</string>
+    <string name="monthly_income">Income</string>
+    <string name="monthly_expenses">Expenses</string>
+    <string name="remaining_budget">Remaining Budget</string>
+    <string name="today_spending">Spent Today</string>
+    <string name="recent_transactions">Recent Transactions</string>
+    <string name="expense_distribution">Expense Distribution</string>
+    <string name="budget_progress">Budget Progress</string>
+    <string name="upcoming_bills">Upcoming Bills</string>
+    <string name="savings_goals">Savings Goals</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="financial_insights">Financial Insights</string>
+
+    <!-- Auth -->
+    <string name="sign_in">Sign In</string>
+    <string name="register">Create Account</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="continue_offline">Continue Offline (Local Vault)</string>
+
+    <!-- Widgets -->
+    <string name="widget_balance_name">PAISA Balance</string>
+    <string name="widget_monthly_expense_name">PAISA Monthly Expense</string>
+    <string name="widget_quick_add_name">PAISA Quick Add</string>
+    <string name="widget_budget_progress_name">PAISA Budget Progress</string>
+    <string name="widget_today_spending_name">PAISA Today\'s Spending</string>
+    <string name="widget_hidden_value">••••••</string>
+
+    <!-- Notifications -->
+    <string name="channel_bills_name">Bill Reminders</string>
+    <string name="channel_bills_desc">Upcoming bills and repayment reminders</string>
+    <string name="channel_budgets_name">Budget Alerts</string>
+    <string name="channel_budgets_desc">Warnings when spending crosses 50%, 75%, 90%, or 100% of a budget</string>
+    <string name="channel_recurring_name">Recurring Transactions</string>
+    <string name="channel_recurring_desc">Scheduled rent, SIP, salary, and subscription updates</string>
+    <string name="channel_summaries_name">Financial Summaries</string>
+    <string name="channel_summaries_desc">Daily, weekly, and monthly spending summaries</string>
+    <string name="channel_goals_name">Savings &amp; Backups</string>
+    <string name="channel_goals_desc">Savings goal milestones and backup reminders</string>
+</resources>

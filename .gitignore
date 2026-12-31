@@ -1,0 +1,20 @@
+# Gradle & Android Build
+*.iml
+.gradle/
+.kotlin/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/backend/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing Keys & Secrets (NEVER commit real secrets or keystores!)
+*.jks
+*.keystore
+signing.properties
+app/google-services.json
+.env

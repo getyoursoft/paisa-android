@@ -1,0 +1,21 @@
+# Pure Kotlin Ktor Server (ANSH — Powered by Groq) for Vercel Container Functions
+# Builds ONLY :backend — zero JavaScript/TypeScript/Node, zero Android SDK required.
+
+FROM gradle:8.14.3-jdk17 AS build
+WORKDIR /src
+COPY gradle/libs.versions.toml ./gradle/libs.versions.toml
+COPY backend ./backend
+RUN printf 'pluginManagement {\n  repositories { gradlePluginPortal(); mavenCentral() }\n}\ndependencyResolutionManagement {\n  repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)\n  repositories { mavenCentral() }\n}\nrootProject.name = "PAISA-Backend"\ninclude(":backend")\n' > settings.gradle.kts \
+    && printf 'plugins {\n  alias(libs.plugins.kotlin.jvm) apply false\n  alias(libs.plugins.kotlin.serialization) apply false\n}\n' > build.gradle.kts \
+    && gradle :backend:installDist --no-daemon
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+RUN addgroup -S paisa && adduser -S paisa -G paisa
+COPY --from=build /src/backend/build/install/backend ./
+RUN chown -R paisa:paisa /app
+USER paisa
+
+ENV PORT=80
+EXPOSE 80
+CMD ["./bin/backend"]

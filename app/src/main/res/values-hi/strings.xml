@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PAISA</string>
+    <string name="app_tagline">आपका पैसा। आपका नियंत्रण।</string>
+    <string name="ansh_brand">ANSH — Groq द्वारा संचालित</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">होम</string>
+    <string name="nav_activity">लेन-देन</string>
+    <string name="nav_reports">रिपोर्ट</string>
+    <string name="nav_budgets">बजट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Dashboard -->
+    <string name="total_balance">कुल बैलेंस</string>
+    <string name="monthly_income">आय</string>
+    <string name="monthly_expenses">खर्च</string>
+    <string name="remaining_budget">शेष बजट</string>
+    <string name="today_spending">आज का खर्च</string>
+    <string name="recent_transactions">हाल के लेन-देन</string>
+    <string name="expense_distribution">खर्च विभाजन</string>
+    <string name="budget_progress">बजट प्रगति</string>
+    <string name="upcoming_bills">आगामी बिल</string>
+    <string name="savings_goals">बचत लक्ष्य</string>
+    <string name="quick_actions">त्वरित कार्य</string>
+    <string name="financial_insights">वित्तीय जानकारी</string>
+
+    <!-- Auth -->
+    <string name="sign_in">साइन इन</string>
+    <string name="register">खाता बनाएँ</string>
+    <string name="continue_google">Google से जारी रखें</string>
+    <string name="forgot_password">पासवर्ड भूल गए?</string>
+    <string name="continue_offline">ऑफ़लाइन जारी रखें (लोकल वॉल्ट)</string>
+
+    <!-- Widgets -->
+    <string name="widget_balance_name">PAISA बैलेंस</string>
+    <string name="widget_monthly_expense_name">PAISA मासिक खर्च</string>
+    <string name="widget_quick_add_name">PAISA त्वरित जोड़ें</string>
+    <string name="widget_budget_progress_name">PAISA बजट प्रगति</string>
+    <string name="widget_today_spending_name">PAISA आज का खर्च</string>
+    <string name="widget_hidden_value">••••••</string>
+
+    <!-- Notifications -->
+    <string name="channel_bills_name">बिल रिमाइंडर</string>
+    <string name="channel_bills_desc">आगामी बिल और उधार वापसी की याद</string>
+    <string name="channel_budgets_name">बजट अलर्ट</string>
+    <string name="channel_budgets_desc">बजट के 50%, 75%, 90% या 100% पर चेतावनी</string>
+    <string name="channel_recurring_name">नियमित लेन-देन</string>
+    <string name="channel_recurring_desc">किराया, वेतन और सब्सक्रिप्शन अपडेट</string>
+    <string name="channel_summaries_name">वित्तीय सारांश</string>
+    <string name="channel_summaries_desc">दैनिक, साप्ताहिक और मासिक खर्च सारांश</string>
+    <string name="channel_goals_name">बचत और बैकअप</string>
+    <string name="channel_goals_desc">बचत लक्ष्य और बैकअप रिमाइंडर</string>
+</resources>
