@@ -16,22 +16,22 @@ class PaisaUiTest {
     val composeRule = createComposeRule()
 
     @Test
-    fun loginScreenDisplaysBrandAndOfflineFallbackWhenUnconfigured() {
+    fun loginScreenDisplaysOnlyGoogleEmailPasswordAndLegalLinks() {
         composeRule.setContent {
             PaisaAppTheme(themePreference = ThemePreference.DARK) {
                 LoginScreen(
                     uiState = AuthUiState(),
-                    isFirebaseConfigured = false,
                     onLogin = { _, _ -> },
                     onGoogleSignIn = {},
-                    onOfflineContinue = {},
                     onNavigateRegister = {},
                     onNavigateForgot = {}
                 )
             }
         }
         composeRule.onNodeWithText("Welcome to PAISA").assertIsDisplayed()
-        composeRule.onNodeWithText("Continue Offline (Local Vault)").assertIsDisplayed()
-        composeRule.onNodeWithText("Firebase not configured yet").assertIsDisplayed()
+        composeRule.onNodeWithText("Email").assertIsDisplayed()
+        composeRule.onNodeWithText("Password").assertIsDisplayed()
+        composeRule.onNodeWithText("Continue with Google").assertIsDisplayed()
+        composeRule.onNodeWithText("By continuing, you agree to our Terms and Privacy Policy.").assertIsDisplayed()
     }
 }

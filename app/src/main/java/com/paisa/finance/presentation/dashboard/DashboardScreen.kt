@@ -72,6 +72,7 @@ import com.paisa.finance.core.ui.components.GlassCard
 import com.paisa.finance.core.ui.components.GlassIconButton
 import com.paisa.finance.core.ui.components.GlassProgressBar
 import com.paisa.finance.core.ui.components.LoadingState
+import com.paisa.finance.core.ui.components.ResponsiveBox
 import com.paisa.finance.core.ui.components.TransactionCard
 import com.paisa.finance.core.ui.components.TransactionCardItem
 import com.paisa.finance.core.ui.theme.PaisaTheme
@@ -98,9 +99,10 @@ fun DashboardScreen(
     val accountsById = remember(state.accounts) { state.accounts.associateBy { it.id } }
     fun visible(section: DashboardSection) = section.key !in state.hiddenSections
 
+    ResponsiveBox(maxContentWidth = 840.dp, modifier = Modifier.statusBarsPadding()) { info ->
     LazyColumn(
-        modifier = Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 112.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = info.horizontalPadding, end = info.horizontalPadding, top = 12.dp, bottom = 116.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         // Header Bar
@@ -212,31 +214,56 @@ fun DashboardScreen(
                         amountPaise = state.totalBalancePaise,
                         currencyCode = state.currencyCode,
                         masked = state.hideBalances,
-                        style = MaterialTheme.typography.displayLarge,
+                        style = if (info.isNarrowPhone) MaterialTheme.typography.displayMedium else MaterialTheme.typography.displayLarge,
                         color = colors.textPrimary
                     )
                     if (visible(DashboardSection.MONTHLY_SUMMARY)) {
                         Spacer(modifier = Modifier.height(16.dp))
-                        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            StatPill(
-                                label = PaisaCopy.pick(state.language, "Income", "आय"),
-                                value = CurrencyFormatter.format(state.monthlyIncomePaise, state.currencyCode, showDecimals = false, masked = state.hideBalances),
-                                color = colors.income,
-                                modifier = Modifier.weight(1f)
-                            )
-                            StatPill(
-                                label = PaisaCopy.pick(state.language, "Expenses", "खर्च"),
-                                value = CurrencyFormatter.format(state.monthlyExpensePaise, state.currencyCode, showDecimals = false, masked = state.hideBalances),
-                                color = colors.expense,
-                                modifier = Modifier.weight(1f)
-                            )
-                            val remBudget = state.overallBudget?.remainingPaise
-                            StatPill(
-                                label = PaisaCopy.pick(state.language, "Budget Left", "शेष बजट"),
-                                value = remBudget?.let { CurrencyFormatter.format(it, state.currencyCode, showDecimals = false, masked = state.hideBalances) } ?: "Not set",
-                                color = if (remBudget != null && remBudget < 0L) colors.expense else colors.emeraldAccent,
-                                modifier = Modifier.weight(1f)
-                            )
+                        val remBudget = state.overallBudget?.remainingPaise
+                        if (info.isNarrowPhone) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    StatPill(
+                                        label = PaisaCopy.pick(state.language, "Income", "आय"),
+                                        value = CurrencyFormatter.format(state.monthlyIncomePaise, state.currencyCode, showDecimals = false, masked = state.hideBalances),
+                                        color = colors.income,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                    StatPill(
+                                        label = PaisaCopy.pick(state.language, "Expenses", "खर्च"),
+                                        value = CurrencyFormatter.format(state.monthlyExpensePaise, state.currencyCode, showDecimals = false, masked = state.hideBalances),
+                                        color = colors.expense,
+                                        modifier = Modifier.weight(1f)
+                                    )
+                                }
+                                StatPill(
+                                    label = PaisaCopy.pick(state.language, "Budget Left", "शेष बजट"),
+                                    value = remBudget?.let { CurrencyFormatter.format(it, state.currencyCode, showDecimals = false, masked = state.hideBalances) } ?: "Not set",
+                                    color = if (remBudget != null && remBudget < 0L) colors.expense else colors.emeraldAccent,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                        } else {
+                            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                StatPill(
+                                    label = PaisaCopy.pick(state.language, "Income", "आय"),
+                                    value = CurrencyFormatter.format(state.monthlyIncomePaise, state.currencyCode, showDecimals = false, masked = state.hideBalances),
+                                    color = colors.income,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                StatPill(
+                                    label = PaisaCopy.pick(state.language, "Expenses", "खर्च"),
+                                    value = CurrencyFormatter.format(state.monthlyExpensePaise, state.currencyCode, showDecimals = false, masked = state.hideBalances),
+                                    color = colors.expense,
+                                    modifier = Modifier.weight(1f)
+                                )
+                                StatPill(
+                                    label = PaisaCopy.pick(state.language, "Budget Left", "शेष बजट"),
+                                    value = remBudget?.let { CurrencyFormatter.format(it, state.currencyCode, showDecimals = false, masked = state.hideBalances) } ?: "Not set",
+                                    color = if (remBudget != null && remBudget < 0L) colors.expense else colors.emeraldAccent,
+                                    modifier = Modifier.weight(1f)
+                                )
+                            }
                         }
                     }
                 }
@@ -451,6 +478,7 @@ fun DashboardScreen(
                 }
             }
         }
+    }
     }
 
     if (showCustomizeSheet) {

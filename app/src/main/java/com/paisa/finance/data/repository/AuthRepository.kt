@@ -91,25 +91,25 @@ class AuthRepository @Inject constructor(
 
     suspend fun registerWithEmail(fullName: String, email: String, password: String): AppResult<UserProfile> {
         val fbAuth = firebase.auth
-            ?: return AppResult.Error("Firebase is not configured yet. Add app/google-services.json or use Offline Local Vault mode.")
-        if (fullName.trim().length < 2) {
-            return AppResult.Error("Enter your full name.")
-        }
+            ?: return AppResult.Error("Firebase is not configured yet. Add app/google-services.json.")
         if (email.isBlank() || !email.contains("@")) {
             return AppResult.Error("Enter a valid email address.")
         }
         if (password.length < 8) {
             return AppResult.Error("Password must be at least 8 characters long.")
         }
+        val resolvedName = fullName.trim().ifBlank {
+            email.trim().substringBefore("@").replaceFirstChar { it.uppercaseChar() }
+        }
         return try {
             val result = fbAuth.createUserWithEmailAndPassword(email.trim(), password).await()
             val user = result.user ?: return AppResult.Error("Account creation failed.")
             user.updateProfile(
-                UserProfileChangeRequest.Builder().setDisplayName(fullName.trim()).build()
+                UserProfileChangeRequest.Builder().setDisplayName(resolvedName).build()
             ).await()
             runCatching { user.sendEmailVerification().await() }
             preferencesStore.setOfflineLocalUid(null)
-            val profile = ensureLocalProfileAndSeed(user, overrideName = fullName.trim())
+            val profile = ensureLocalProfileAndSeed(user, overrideName = resolvedName)
             _sessionState.value = AuthSessionState.Authenticated(profile)
             AppResult.Success(profile)
         } catch (e: Exception) {

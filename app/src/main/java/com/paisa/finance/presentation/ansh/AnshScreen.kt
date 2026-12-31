@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -62,6 +63,7 @@ import com.paisa.finance.core.ui.components.GlassButton
 import com.paisa.finance.core.ui.components.GlassCard
 import com.paisa.finance.core.ui.components.GlassIconButton
 import com.paisa.finance.core.ui.components.GlassTextField
+import com.paisa.finance.core.ui.components.ResponsiveBox
 import com.paisa.finance.core.ui.components.rememberVoiceInputLauncher
 import com.paisa.finance.core.ui.theme.PaisaTheme
 import com.paisa.finance.data.local.entity.ChatConversationEntity
@@ -221,11 +223,10 @@ fun AnshScreen(
         }
     }
 
+    ResponsiveBox(maxContentWidth = 760.dp, modifier = Modifier.statusBarsPadding().navigationBarsPadding().imePadding()) { _ ->
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding()
     ) {
         // Header
         Row(
@@ -408,6 +409,7 @@ fun AnshScreen(
                 )
             }
         }
+    }
     }
 
     if (showHistory) {

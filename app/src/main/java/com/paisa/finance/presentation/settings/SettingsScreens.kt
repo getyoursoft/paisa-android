@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -83,6 +84,7 @@ import com.paisa.finance.core.ui.components.GlassCard
 import com.paisa.finance.core.ui.components.GlassDialog
 import com.paisa.finance.core.ui.components.GlassIconButton
 import com.paisa.finance.core.ui.components.GlassTextField
+import com.paisa.finance.core.ui.components.ResponsiveBox
 import com.paisa.finance.core.ui.theme.PaisaTheme
 import com.paisa.finance.core.ui.theme.ThemePreference
 import com.paisa.finance.data.repository.AnshRepository
@@ -289,9 +291,10 @@ fun SettingsScreen(
     val colors = PaisaTheme.colors
     var confirmDelete by remember { mutableStateOf(false) }
 
+    ResponsiveBox(maxContentWidth = 760.dp, modifier = Modifier.statusBarsPadding()) { info ->
     LazyColumn(
-        modifier = Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 112.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = info.horizontalPadding, end = info.horizontalPadding, top = 12.dp, bottom = 116.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
@@ -392,6 +395,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             GlassButton("Delete Account", leadingIcon = Icons.Rounded.DeleteForever, isPrimary = true, accentColor = colors.expense, onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth())
         }
+    }
     }
 
     if (confirmDelete) {
@@ -663,18 +667,23 @@ private fun ToggleRow(label: String, checked: Boolean, enabled: Boolean = true, 
 
 @Composable
 private fun SubPageScaffold(title: String, onBack: () -> Unit, content: @Composable () -> Unit) {
-    Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            GlassIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack)
-            Text(title, style = MaterialTheme.typography.headlineMedium, color = PaisaTheme.colors.textPrimary)
-        }
-        Column(modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            content()
-            Spacer(modifier = Modifier.height(32.dp))
+    ResponsiveBox(maxContentWidth = 760.dp, modifier = Modifier.statusBarsPadding().imePadding()) { info ->
+        Column(modifier = Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = info.horizontalPadding, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                GlassIconButton(Icons.AutoMirrored.Rounded.ArrowBack, "Back", onBack)
+                Text(title, style = MaterialTheme.typography.headlineMedium, color = PaisaTheme.colors.textPrimary)
+            }
+            Column(
+                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = info.horizontalPadding, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                content()
+                Spacer(modifier = Modifier.height(32.dp))
+            }
         }
     }
 }

@@ -49,6 +49,7 @@ import com.paisa.finance.core.ui.components.GlassIconButton
 import com.paisa.finance.core.ui.components.GlassProgressBar
 import com.paisa.finance.core.ui.components.GlassTextField
 import com.paisa.finance.core.ui.components.LoadingState
+import com.paisa.finance.core.ui.components.ResponsiveBox
 import com.paisa.finance.core.ui.theme.PaisaTheme
 import com.paisa.finance.data.local.entity.CategoryEntity
 import com.paisa.finance.data.repository.AuthRepository
@@ -148,7 +149,8 @@ fun BudgetsScreen(viewModel: BudgetsViewModel = hiltViewModel()) {
         return
     }
 
-    Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+    ResponsiveBox(maxContentWidth = 760.dp, modifier = Modifier.statusBarsPadding()) { info ->
+    Column(modifier = Modifier.fillMaxSize()) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -223,6 +225,7 @@ fun BudgetsScreen(viewModel: BudgetsViewModel = hiltViewModel()) {
                 }
             }
         }
+    }
     }
 
     if (showCreate) {

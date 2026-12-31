@@ -50,6 +50,7 @@ import com.paisa.finance.core.ui.components.GlassButton
 import com.paisa.finance.core.ui.components.GlassCard
 import com.paisa.finance.core.ui.components.GlassProgressBar
 import com.paisa.finance.core.ui.components.LoadingState
+import com.paisa.finance.core.ui.components.ResponsiveBox
 import com.paisa.finance.core.ui.theme.PaisaTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -175,9 +176,10 @@ fun ReportsScreen(viewModel: ReportsViewModel = hiltViewModel()) {
     }
     val snap = state.snapshot!!
 
+    ResponsiveBox(maxContentWidth = 840.dp, modifier = Modifier.statusBarsPadding()) { info ->
     LazyColumn(
-        modifier = Modifier.fillMaxSize().statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 112.dp),
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = info.horizontalPadding, end = info.horizontalPadding, top = 12.dp, bottom = 116.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
@@ -354,5 +356,6 @@ fun ReportsScreen(viewModel: ReportsViewModel = hiltViewModel()) {
                 }
             }
         }
+    }
     }
 }

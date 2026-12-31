@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -69,6 +70,7 @@ import com.paisa.finance.core.ui.components.GlassIconButton
 import com.paisa.finance.core.ui.components.GlassTextField
 import com.paisa.finance.core.ui.components.LoadingState
 import com.paisa.finance.core.ui.components.NumericKeypad
+import com.paisa.finance.core.ui.components.ResponsiveBox
 import com.paisa.finance.core.ui.components.TransactionCard
 import com.paisa.finance.core.ui.components.TransactionCardItem
 import com.paisa.finance.core.ui.components.rememberVoiceInputLauncher
@@ -100,7 +102,8 @@ fun ActivityScreen(
         return
     }
 
-    Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+    ResponsiveBox(maxContentWidth = 760.dp, modifier = Modifier.statusBarsPadding().imePadding()) { info ->
+    Column(modifier = Modifier.fillMaxSize()) {
         // Header
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -222,6 +225,7 @@ fun ActivityScreen(
                 }
             }
         }
+    }
     }
 
     if (showFilterSheet) {
@@ -397,12 +401,11 @@ fun AddEditTransactionScreen(
             .sortedWith(compareByDescending<com.paisa.finance.data.local.entity.CategoryEntity> { it.usageCount }.thenBy { it.sortOrder })
     }
 
+    ResponsiveBox(maxContentWidth = 680.dp, modifier = Modifier.statusBarsPadding().navigationBarsPadding().imePadding()) { info ->
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = info.horizontalPadding)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -573,6 +576,7 @@ fun AddEditTransactionScreen(
             },
             modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)
         )
+    }
     }
 }
 

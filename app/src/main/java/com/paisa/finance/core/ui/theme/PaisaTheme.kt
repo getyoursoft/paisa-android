@@ -38,13 +38,13 @@ data class PaisaExtendedColors(
 private val DarkExtended = PaisaExtendedColors(
     isDark = true,
     backgroundBase = ObsidianBase,
-    backgroundGlowPrimary = Color(0xFF0E3B2B),
-    backgroundGlowSecondary = Color(0xFF102420),
-    glassSurface = Color(0xFF14201B).copy(alpha = 0.72f),
-    glassSurfaceStrong = Color(0xFF162720).copy(alpha = 0.88f),
-    glassSurfaceSubtle = Color(0xFFFFFFFF).copy(alpha = 0.055f),
-    glassBorderTop = Color(0xFFFFFFFF).copy(alpha = 0.19f),
-    glassBorderBottom = Color(0xFF22C58B).copy(alpha = 0.10f),
+    backgroundGlowPrimary = Color(0xFF0E4D36),
+    backgroundGlowSecondary = Color(0xFF0F3542),
+    glassSurface = Color(0xFF162721).copy(alpha = 0.56f),
+    glassSurfaceStrong = Color(0xFF13221D).copy(alpha = 0.84f),
+    glassSurfaceSubtle = Color(0xFFFFFFFF).copy(alpha = 0.08f),
+    glassBorderTop = Color(0xFFFFFFFF).copy(alpha = 0.28f),
+    glassBorderBottom = Color(0xFF22C58B).copy(alpha = 0.16f),
     income = IncomeEmerald,
     expense = ExpenseCoral,
     transfer = TransferSky,
@@ -56,19 +56,19 @@ private val DarkExtended = PaisaExtendedColors(
     textTertiary = TextTertiaryDark,
     shimmerBase = Color(0xFF14201B),
     shimmerHighlight = Color(0xFF243A31),
-    navBarSurface = Color(0xFF0E1714).copy(alpha = 0.92f)
+    navBarSurface = Color(0xFF0F1C18).copy(alpha = 0.78f)
 )
 
 private val LightExtended = PaisaExtendedColors(
     isDark = false,
     backgroundBase = WarmWhiteBg,
-    backgroundGlowPrimary = Color(0xFFD6EDE2),
-    backgroundGlowSecondary = Color(0xFFE7EFEA),
-    glassSurface = WarmWhiteSurface.copy(alpha = 0.82f),
-    glassSurfaceStrong = WarmWhiteSurface.copy(alpha = 0.95f),
-    glassSurfaceSubtle = Color(0xFF0F5A3E).copy(alpha = 0.055f),
-    glassBorderTop = Color(0xFFFFFFFF).copy(alpha = 0.95f),
-    glassBorderBottom = SageBorderLight.copy(alpha = 0.80f),
+    backgroundGlowPrimary = Color(0xFFC2EBDA),
+    backgroundGlowSecondary = Color(0xFFD0E7EE),
+    glassSurface = WarmWhiteSurface.copy(alpha = 0.68f),
+    glassSurfaceStrong = WarmWhiteSurface.copy(alpha = 0.90f),
+    glassSurfaceSubtle = Color(0xFF0F5A3E).copy(alpha = 0.07f),
+    glassBorderTop = Color(0xFFFFFFFF).copy(alpha = 0.96f),
+    glassBorderBottom = SageBorderLight.copy(alpha = 0.85f),
     income = IncomeEmeraldDark,
     expense = ExpenseCoralDark,
     transfer = TransferSkyDark,
@@ -80,7 +80,7 @@ private val LightExtended = PaisaExtendedColors(
     textTertiary = TextTertiaryLight,
     shimmerBase = Color(0xFFE3ECE7),
     shimmerHighlight = Color(0xFFF3F8F5),
-    navBarSurface = WarmWhiteSurface.copy(alpha = 0.94f)
+    navBarSurface = WarmWhiteSurface.copy(alpha = 0.84f)
 )
 
 private val DarkColorScheme = darkColorScheme(

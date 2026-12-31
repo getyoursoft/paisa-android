@@ -135,10 +135,8 @@ fun PaisaAppNavHost(
                 composable(PaisaRoute.LOGIN) {
                     LoginScreen(
                         uiState = authUi,
-                        isFirebaseConfigured = appViewModel.isFirebaseConfigured,
                         onLogin = appViewModel::signInEmail,
                         onGoogleSignIn = appViewModel::signInGoogle,
-                        onOfflineContinue = appViewModel::continueOfflineLocal,
                         onNavigateRegister = { appViewModel.clearAuthFeedback(); navigateSingleTop(PaisaRoute.REGISTER) },
                         onNavigateForgot = { appViewModel.clearAuthFeedback(); navigateSingleTop(PaisaRoute.FORGOT_PASSWORD) }
                     )
@@ -152,6 +150,7 @@ fun PaisaAppNavHost(
                                 navigateSingleTop(PaisaRoute.VERIFY_EMAIL)
                             }
                         },
+                        onGoogleSignIn = appViewModel::signInGoogle,
                         onBack = { navController.popBackStack() }
                     )
                 }
