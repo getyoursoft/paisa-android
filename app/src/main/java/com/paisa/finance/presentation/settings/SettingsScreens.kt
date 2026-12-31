@@ -37,10 +37,12 @@ import androidx.compose.material.icons.rounded.Backup
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.CloudSync
+import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.DeleteForever
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Info
+import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Repeat
@@ -621,6 +623,7 @@ fun AboutPrivacyScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVi
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val pendingUpdate by viewModel.pendingUpdate.collectAsStateWithLifecycle()
     val colors = PaisaTheme.colors
+    val context = LocalContext.current
     var repoSlug by remember(state.prefs.updateRepoSlug) { mutableStateOf(state.prefs.updateRepoSlug) }
 
     SubPageScaffold("About, Updates & Privacy", onBack) {
@@ -641,6 +644,38 @@ fun AboutPrivacyScreen(onBack: () -> Unit, viewModel: SettingsViewModel = hiltVi
                 }
                 state.statusMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.income) }
                 state.errorMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = colors.expense) }
+            }
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        GlassCard(modifier = Modifier.fillMaxWidth(), accentGlow = colors.transfer) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Icon(Icons.Rounded.Code, contentDescription = null, tint = colors.emeraldAccent, modifier = Modifier.size(24.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("About the Developer", style = MaterialTheme.typography.titleMedium, color = colors.textPrimary)
+                        Text("Anshu Dubey", style = MaterialTheme.typography.titleSmall, color = colors.emeraldAccent)
+                    }
+                }
+                Text(
+                    "Designed and developed by Anshu Dubey — building clean, fast, privacy-first software and modern Android experiences.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.textSecondary
+                )
+                GlassButton(
+                    text = "Visit Portfolio • devanshu.page.gd",
+                    leadingIcon = Icons.Rounded.Language,
+                    isPrimary = false,
+                    onClick = {
+                        runCatching {
+                            context.startActivity(
+                                Intent(Intent.ACTION_VIEW, Uri.parse("https://devanshu.page.gd")).apply {
+                                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                }
+                            )
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
