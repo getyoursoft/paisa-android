@@ -29,20 +29,20 @@ android {
             useSupportLibrary = true
         }
 
-        val githubRepo = (project.findProperty("PAISA_GITHUB_REPO") as String?)
-            ?: System.getenv("PAISA_GITHUB_REPO")
+        val githubRepo = (project.findProperty("PAISA_GITHUB_REPO") as String?)?.takeIf { it.isNotBlank() }
+            ?: System.getenv("PAISA_GITHUB_REPO")?.takeIf { it.isNotBlank() }
             ?: "getyoursoft/paisa-android"
         buildConfigField("String", "GITHUB_UPDATE_REPO", "\"$githubRepo\"")
 
         // Optional OAuth Web Client ID supplied via local Gradle property or env var.
-        val webClientId = (project.findProperty("PAISA_GOOGLE_WEB_CLIENT_ID") as String?)
-            ?: System.getenv("PAISA_GOOGLE_WEB_CLIENT_ID")
+        val webClientId = (project.findProperty("PAISA_GOOGLE_WEB_CLIENT_ID") as String?)?.takeIf { it.isNotBlank() }
+            ?: System.getenv("PAISA_GOOGLE_WEB_CLIENT_ID")?.takeIf { it.isNotBlank() }
             ?: ""
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"$webClientId\"")
 
-        val defaultProxyUrl = (project.findProperty("PAISA_ANSH_PROXY_URL") as String?)
-            ?: System.getenv("PAISA_ANSH_PROXY_URL")
-            ?: ""
+        val defaultProxyUrl = (project.findProperty("PAISA_ANSH_PROXY_URL") as String?)?.takeIf { it.isNotBlank() }
+            ?: System.getenv("PAISA_ANSH_PROXY_URL")?.takeIf { it.isNotBlank() }
+            ?: "https://paisa-android.vercel.app"
         buildConfigField("String", "DEFAULT_ANSH_PROXY_URL", "\"$defaultProxyUrl\"")
 
         buildConfigField("boolean", "HAS_GOOGLE_SERVICES_FILE", file("google-services.json").exists().toString())
