@@ -43,6 +43,14 @@ jobs:
         with:
           gradle-version: "8.14.3"
 
+      - name: Cache Robolectric Runtime Jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-sdk34-${{ hashFiles('gradle/libs.versions.toml') }}
+          restore-keys: |
+            robolectric-sdk34-
+
       - name: Restore Firebase google-services.json (optional secret)
         env:
           GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
@@ -78,11 +86,19 @@ jobs:
 
       - name: Run Unit & Backend Tests
         run: |
-          gradle :app:testReleaseUnitTest :backend:test \
-            -PPAISA_VERSION_CODE="${{ steps.version.outputs.code }}" \
-            -PPAISA_VERSION_NAME="${{ steps.version.outputs.name }}" \
-            -PPAISA_GITHUB_REPO="${{ github.repository }}" \
-            --no-daemon
+          run_tests() {
+            gradle :app:testReleaseUnitTest :backend:test \
+              -PPAISA_VERSION_CODE="${{ steps.version.outputs.code }}" \
+              -PPAISA_VERSION_NAME="${{ steps.version.outputs.name }}" \
+              -PPAISA_GITHUB_REPO="${{ github.repository }}" \
+              --no-daemon
+          }
+          if ! run_tests; then
+            echo "::warning::Retrying tests after clearing partial Robolectric cache (transient Maven fetch issue)..."
+            rm -rf ~/.m2/repository/org/robolectric
+            sleep 5
+            run_tests
+          fi
 
       - name: Build Release APK (R8 Minified)
         env:
